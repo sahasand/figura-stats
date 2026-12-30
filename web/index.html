@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Figura — clinical manuscript figures &amp; statistics</title>
-  <meta name="description" content="Journal-ready tables and figures for clinical manuscripts — Kaplan–Meier, Cox, logistic and linear regression, Table 1 — computed by real R running in your browser. Your data never leaves the tab." />
+  <title>Free Statistics &amp; Figures for Clinical Manuscripts | Figura</title>
+  <meta name="description" content="Kaplan-Meier curves, Table 1, Cox, logistic and linear regression for clinical papers. Real R runs in your browser, so your data never leaves the tab." />
   <link rel="canonical" href="https://figurastats.org/" />
 
   <!-- Link-preview cards (LinkedIn, Slack, iMessage, …). These crawlers do not
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Figura" />
   <meta property="og:url" content="https://figurastats.org/" />
-  <meta property="og:title" content="Figura — clinical manuscript figures &amp; statistics" />
+  <meta property="og:title" content="Free Statistics &amp; Figures for Clinical Manuscripts | Figura" />
   <meta property="og:description" content="Real R, running in your browser. Journal-ready tables and figures for clinical manuscripts. Your data never leaves the tab — there is no backend that could receive it." />
   <meta property="og:image" content="https://figurastats.org/preview.png" />
   <meta property="og:image:type" content="image/png" />
@@ -127,6 +127,21 @@
         <div class="empty">
           <p>Select an analysis to begin.</p>
           <p>Everything runs in this browser tab — your data is never uploaded.</p>
+          <!-- Plain links on purpose: the rail's analyses are <button>s, which
+               search engines do not follow, so without these no analysis page
+               is linked from the home page. build.test.mjs pins the set. -->
+          <div class="guide-links">
+            <p>New here? Read what each analysis does, with a worked example:</p>
+            <ul>
+              <li><a href="table-1/">Table 1 of baseline characteristics</a></li>
+              <li><a href="kaplan-meier/">Kaplan–Meier survival curves</a></li>
+              <li><a href="group-comparison/">t-test, ANOVA and other group comparisons</a></li>
+              <li><a href="cox-regression/">Cox regression and hazard ratios</a></li>
+              <li><a href="logistic-regression/">Logistic regression and odds ratios</a></li>
+              <li><a href="linear-regression/">Multiple linear regression</a></li>
+              <li><a href="explore-plot/">ggplot2 plot builder</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

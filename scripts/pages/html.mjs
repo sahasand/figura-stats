@@ -7,9 +7,10 @@ export function escapeHtml(s) {
 }
 
 // One <head> for every page. Relative asset paths (../) keep the pages
-// subpath-safe, the same reason sw.js resolves against its scope.
+// subpath-safe, the same reason sw.js resolves against its scope. `title` is
+// the whole <title>, brand included.
 function head({ title, description, canonical }) {
-  const t = escapeHtml(`${title} — Figura`);
+  const t = escapeHtml(title);
   const d = escapeHtml(description);
   return `<!doctype html>
 <html lang="en">
@@ -76,7 +77,7 @@ export function renderAnalysisPage(page, example, nav) {
   const exampleBlock = isTable
     ? `<figure>${example.svg}<figcaption>${escapeHtml(page.demo.label)}: the table Figura renders for the example dataset.</figcaption></figure>`
     : `<figure>${example.svg}<figcaption>${escapeHtml(page.demo.label)}: the figure Figura renders for the example dataset.</figcaption></figure>`;
-  return `${head({ title: page.title, description: page.description, canonical })}
+  return `${head({ title: `${page.searchTitle} | Figura`, description: page.description, canonical })}
 <body>
 <div class="doc">
 ${masthead()}
@@ -114,7 +115,7 @@ ${foot(page.slug)}
 
 export function renderAboutPage(nav) {
   const canonical = `${SITE}/about/`;
-  return `${head({ title: "About", description: "What Figura is, whether you can use it with patient data, what the page connects to, how the numbers are checked, and how to cite it.", canonical })}
+  return `${head({ title: "About Figura: Data Privacy, Accuracy and Citation", description: "What Figura is, whether you can use it with patient data, what the page connects to, how the numbers are checked, and how to cite it.", canonical })}
 <body>
 <div class="doc">
 ${masthead()}

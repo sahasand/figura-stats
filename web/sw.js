@@ -11,7 +11,7 @@
 // SAFETY: only same-origin GETs and webR-origin STATIC assets are intercepted;
 // everything else (non-GET, other origins, webR channel comms) passes straight
 // through, so the SW can never disturb how webR loads or communicates.
-const CACHE = "figura-v17";  // v16 -> v17: Word-ready table copy (export.js, export-ui.js).
+const CACHE = "figura-v18";  // v17 -> v18: home page links to the analysis pages (index.html, styles.css).
 
 // Resolve a scope-relative path against the SW's registration scope, so the
 // precache/match paths are correct under a GitHub Pages PROJECT subpath

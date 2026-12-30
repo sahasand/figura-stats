@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { buildAll } from "./build.mjs";
+import { escapeHtml } from "./html.mjs";
 import { PAGES, SITE } from "./registry.mjs";
 import { parseCsv } from "../../web/lib/csv.js";
 
@@ -52,8 +53,16 @@ for (const p of PAGES) {
   const html = built.get(`${p.slug}/index.html`);
   assert.ok(html, `${p.slug}/index.html built`);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${p.slug}: exactly one <h1>`);
-  assert.ok(html.includes(`<title>${p.title} — Figura</title>`), `${p.slug}: title`);
-  assert.ok(html.includes(`<meta name="description" content="`), `${p.slug}: description`);
+  assert.ok(html.includes(`<title>${escapeHtml(p.searchTitle)} | Figura</title>`), `${p.slug}: title`);
+  assert.ok(html.includes(`<h1>${escapeHtml(p.title)}</h1>`), `${p.slug}: heading`);
+  assert.ok(html.includes(`<meta name="description" content="${escapeHtml(p.description)}">`), `${p.slug}: description`);
+  // Google cuts a result title at roughly 60 characters and a snippet at
+  // roughly 160; past that the end of the sentence is never read.
+  assert.ok(`${p.searchTitle} | Figura`.length <= 62, `${p.slug}: title fits a search result`);
+  assert.ok(p.description.length <= 160, `${p.slug}: description fits a search result (${p.description.length})`);
+  // The rail's analyses are <button>s, which crawlers do not follow, so the
+  // home page must also carry a plain link to every analysis page.
+  assert.ok(indexHtml.includes(`<a href="${p.slug}/">`), `home page links to ${p.slug}/`);
   assert.ok(html.includes(`href="../#${p.key}/example"`), `${p.slug}: example button`);
   assert.ok(html.includes(`href="../#${p.key}/analyze"`), `${p.slug}: analyze button`);
   assert.ok(html.includes("Analyses were performed with Figura"), `${p.slug}: citation`);
